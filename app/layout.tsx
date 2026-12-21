@@ -204,12 +204,20 @@ export default async function RootLayout({
         {catalog && <script nonce={nonce} src={`/i18n/${locale}?v=${catalog.version}`} />}
         <link
           rel="preload"
-          href="/fonts/instrument-sans-latin-standard-normal.woff2"
+          href="/fonts/aidesk-onest-cyrillic-400-700.woff2"
+          as="font"
+          type="font/woff2"
+          crossOrigin=""
+        />
+        <link
+          rel="preload"
+          href="/fonts/aidesk-onest-latin-400-700.woff2"
           as="font"
           type="font/woff2"
           crossOrigin=""
         />
         <link rel="stylesheet" href="/fonts.css" />
+        <link rel="stylesheet" href="/fonts-aidesk.css" />
         {/* The labels the style sheets draw (page break, callouts) in the
             page's language, from the translations (lib/content-labels.ts). */}
         <style data-content-labels="" dangerouslySetInnerHTML={{ __html: contentLabelsCss(translate(locale)) }} />
