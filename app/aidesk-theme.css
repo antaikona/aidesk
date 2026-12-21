@@ -94,13 +94,7 @@ button.primary:focus-visible,
   box-shadow: inset 0 -2px 0 0 var(--aid-volt);
 }
 
-/* Keep the V1 brand mark SVG colors crisp instead of overridden by legacy linear-gradient stops */
+/* Keep the V3 soft-clay brand mark SVG colors crisp */
 .brand-mark-tile {
-  fill: #111CC4;
-}
-.brand-mark-l1 {
-  fill: #111CC4;
-}
-.brand-mark-l2 {
-  fill: #DBFE02;
+  fill: #1E1F21;
 }
