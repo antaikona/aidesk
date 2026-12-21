@@ -4,7 +4,7 @@
 import type { MetadataRoute } from "next";
 import type { Brand } from "./branding";
 
-export const DEFAULT_APP_NAME = "Flowplan";
+export const DEFAULT_APP_NAME = "AIDesk";
 type Translate = (de: string, en: string) => string;
 
 export function webManifest(t: Translate, brand: Pick<Brand, "appName" | "shortName" | "accent" | "icons"> | null): MetadataRoute.Manifest {
@@ -16,8 +16,8 @@ export function webManifest(t: Translate, brand: Pick<Brand, "appName" | "shortN
     description: t("Dein Arbeitsbereich für Notizen und Projekte", "Your workspace for notes and projects"),
     start_url: "/",
     display: "standalone",
-    background_color: "#fcfbf8",
-    theme_color: brand?.accent || "#3b3fd8",
+    background_color: "#f5f5f4",
+    theme_color: brand?.accent || "#111cc4",
     icons: icons
       ? [
           { src: icons.png192, sizes: "192x192", type: "image/png", purpose: "any" },

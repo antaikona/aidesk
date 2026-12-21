@@ -13,7 +13,7 @@ export type ClientBrand = {
   logo: string | null;
   appName: string;
 };
-const DEFAULT_BRAND: ClientBrand = { name: "", logo: null, appName: "Flowplan" };
+const DEFAULT_BRAND: ClientBrand = { name: "", logo: null, appName: "AIDesk" };
 const BrandContext = createContext<ClientBrand>(DEFAULT_BRAND);
 
 export function BrandProvider({ brand, children }: { brand: ClientBrand; children: ReactNode }) {

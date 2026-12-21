@@ -109,9 +109,9 @@ export async function generateMetadata(): Promise<Metadata> {
   const say = translate(locale);
   const brand = await requestBrand();
   const appName = brand?.appName || DEFAULT_APP_NAME;
-  // An own app name (#1127) is the title; Flowplan's keeps its line.
-  const title = appName !== DEFAULT_APP_NAME ? appName : say("Flowplan — Dein Raum für Ideen", "Flowplan — Room for your ideas");
-  const description = say("Flowplan: Dokumente, Datenbanken, Whiteboards und Journal in einem Arbeitsbereich. Open Source, ohne Tracking.", "Flowplan: documents, databases, whiteboards and a journal in one workspace. Open source, without tracking.");
+  // An own app name (#1127) is the title; AIDesk keeps its line.
+  const title = appName !== DEFAULT_APP_NAME ? appName : say("AIDesk — AIKONA", "AIDesk — AIKONA");
+  const description = say("AIDesk (AIKONA): Aufgaben, Dokumente, Datenbanken und Whiteboards in einem Arbeitsbereich.", "AIDesk (AIKONA): tasks, documents, databases and whiteboards in one workspace.");
   return {
   metadataBase: new URL(siteUrl()),
   title,
@@ -127,7 +127,7 @@ export async function generateMetadata(): Promise<Metadata> {
     // Open Graph wants language_REGION: "zh-Hant-TW" → "zh_TW".
     locale: localeTag(locale).replace(/-(?:[A-Za-z]{4}-)?/, "_"),
     // With an own icon (#1127) the preview shows it instead of Flowplan's picture.
-    images: brand?.icons ? [{ url: brand.icons.png512, width: 512, height: 512, alt: appName }] : [{ url: "/opengraph-image", width: 1200, height: 630, alt: "Flowplan" }],
+    images: brand?.icons ? [{ url: brand.icons.png512, width: 512, height: 512, alt: appName }] : [{ url: "/opengraph-image", width: 1200, height: 630, alt: "AIDesk" }],
   },
   twitter: brand?.icons ? { card: "summary", title, description, images: [brand.icons.png512] } : { card: "summary_large_image", title, description, images: ["/opengraph-image"] },
   manifest: "/manifest.webmanifest",
@@ -159,8 +159,8 @@ export const viewport: Viewport = {
   // (safe areas in globals.css), the iOS app shows it full screen.
   viewportFit: "cover",
   themeColor: [
-    { media: "(prefers-color-scheme: light)", color: "#fcfbf8" },
-    { media: "(prefers-color-scheme: dark)", color: "#16151b" },
+    { media: "(prefers-color-scheme: light)", color: "#f5f5f4" },
+    { media: "(prefers-color-scheme: dark)", color: "#0e0e10" },
   ],
 };
 export default async function RootLayout({
