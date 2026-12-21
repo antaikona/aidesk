@@ -1,0 +1,106 @@
+/* AIKONA / AIDesk (AID) — Thin Brand Layer (Variant K1)
+ * Base: real Figma AIKONA (2665:54 / 2687:133) + Acid Volt micro-accent (#DBFE02).
+ * Loaded after globals.css so upstream rebases stay clean and conflict-free.
+ */
+:root {
+  --aid-bg: #F5F5F4;
+  --aid-surface: #FFFFFF;
+  --aid-surface-muted: #ECECE9;
+  --aid-border: #D2D2CD;
+  --aid-ink: #151516;
+  --aid-ink-muted: #55555A;
+
+  --aid-primary: #111CC4;
+  --aid-primary-hover: #0D169E;
+  --aid-primary-ink: #FFFFFF;
+
+  --aid-volt: #DBFE02;
+  --aid-volt-ink: #010004;
+
+  --aid-font-sans: "Onest", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --aid-font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+
+  /* Map K1 light tokens onto Flowplan variables */
+  --bg: var(--aid-bg);
+  --surface: var(--aid-surface);
+  --sidebar: var(--aid-surface-muted);
+  --hover: #E4E4DF;
+  --border: var(--aid-border);
+  --text: var(--aid-ink);
+  --muted: var(--aid-ink-muted);
+  --secondary: #424247;
+  --blue: var(--aid-primary);
+  --blue-light: #E8E9FB;
+  --accent-strong: var(--aid-primary-hover);
+  --on-accent: var(--aid-primary-ink);
+  --primary-hover: var(--aid-primary-hover);
+  --focus-border: #5E68F0;
+  --focus-ring: rgba(17, 28, 196, 0.16);
+  --cell-selection: rgba(17, 28, 196, 0.14);
+  --cell-selection-strong: rgba(17, 28, 196, 0.24);
+  --font-ui: var(--aid-font-sans);
+  --font-mono: var(--aid-font-mono);
+}
+
+[data-theme="dark"],
+.dark {
+  --aid-bg: #0E0E10;
+  --aid-surface: #151516;
+  --aid-surface-muted: #111113;
+  --aid-border: #2B2B30;
+  --aid-ink: #F5F5F4;
+  --aid-ink-muted: #9E9EA4;
+
+  --aid-primary: #2E3EF0;
+  --aid-primary-hover: #4251FF;
+  --aid-primary-ink: #FFFFFF;
+
+  --aid-volt: #DBFE02;
+  --aid-volt-ink: #010004;
+
+  /* Map K1 dark tokens onto Flowplan variables */
+  --bg: var(--aid-bg);
+  --surface: var(--aid-surface);
+  --sidebar: var(--aid-surface-muted);
+  --hover: #1E1E22;
+  --border: var(--aid-border);
+  --text: var(--aid-ink);
+  --muted: var(--aid-ink-muted);
+  --secondary: #C4C4CA;
+  --blue: var(--aid-primary);
+  --blue-light: rgba(46, 62, 240, 0.22);
+  --accent-strong: var(--aid-primary-hover);
+  --on-accent: var(--aid-primary-ink);
+  --primary-hover: var(--aid-primary-hover);
+  --focus-ring: rgba(46, 62, 240, 0.34);
+  --cell-selection: rgba(46, 62, 240, 0.28);
+  --cell-selection-strong: rgba(46, 62, 240, 0.42);
+}
+
+/* Signature AIKONA micro-accent: 2px Acid Volt bar beneath primary buttons on hover/focus */
+.btn-primary,
+button.primary,
+[data-variant="primary"] {
+  box-shadow: inset 0 -2px 0 0 transparent;
+  transition: background-color 140ms ease, box-shadow 140ms ease;
+}
+
+.btn-primary:hover,
+.btn-primary:focus-visible,
+button.primary:hover,
+button.primary:focus-visible,
+[data-variant="primary"]:hover,
+[data-variant="primary"]:focus-visible {
+  box-shadow: inset 0 -2px 0 0 var(--aid-volt);
+}
+
+/* Keep the V1 brand mark SVG colors crisp instead of overridden by legacy linear-gradient stops */
+.brand-mark-tile {
+  fill: #111CC4;
+}
+.brand-mark-l1 {
+  fill: #111CC4;
+}
+.brand-mark-l2 {
+  fill: #DBFE02;
+}
