@@ -1,19 +1,8 @@
 import { useId } from "react";
 
-// Flowplan's mark: a solid plan on top, two layers flowing out beneath it,
-// on an ultramarine tile. Keep in sync with public/icon.svg (logoSvg in
-// lib/workspace-theme.ts). A workspace's accent (#277) recolours the tile and
-// the glyph through --logo-* (app/globals.css .brand-mark); without one the
-// attributes below are what shows.
-//
-// As a loading animation (#851, app/brand-mark.css) only the three parts
-// move, the shapes stay as they are:
-//   flow  – the two layers light up one after the other (loading: the
-//           workspace's first load, signing in, the share target)
-//   stack – the plan settles from above, then the layers appear (start-up)
-// The system's "reduce motion" and "Animationen: Reduziert/Aus" show the
-// still mark. The mark stays aria-hidden: the loading text around it is
-// the accessible status.
+// AIDesk (AIKONA) brand mark (Variant V1): barcode-A cutout on AIKONA
+// ultramarine (#111CC4) with an Acid Volt (#DBFE02) diagonal laser cut.
+// Keep in sync with public/icon.svg.
 export type BrandMarkAnimation = "flow" | "stack";
 
 export function BrandMark({ size = 32, animation }: { size?: number; animation?: BrandMarkAnimation }) {
@@ -23,21 +12,28 @@ export function BrandMark({ size = 32, animation }: { size?: number; animation?:
       className={animation ? `brand-mark brand-mark-${animation}` : "brand-mark"}
       width={size}
       height={size}
-      viewBox="0 0 32 32"
+      viewBox="0 0 128 128"
+      fill="none"
       aria-hidden="true"
     >
+      <rect className="brand-mark-tile" width="128" height="128" rx="28" fill="#111CC4" />
       <defs>
-        <linearGradient id={id} x1="0" y1="0" x2="1" y2="1">
-          <stop className="brand-mark-from" offset="0" stopColor="#4146e6" />
-          <stop className="brand-mark-to" offset="1" stopColor="#6a3fe0" />
-        </linearGradient>
+        <clipPath id={id}>
+          <polygon points="64,18 106,108 82,108 64,66 46,108 22,108" />
+        </clipPath>
       </defs>
-      <rect width="32" height="32" rx="9" fill={`url(#${id})`} />
-      <path className="brand-mark-ink brand-mark-plan" d="M16 6.8 25.2 11.4 16 16 6.8 11.4Z" fill="#fff" />
-      <g className="brand-mark-ink" fill="none" stroke="#fff" strokeWidth="2.3" strokeLinecap="round" strokeLinejoin="round">
-        <path className="brand-mark-l1" d="M6.8 16 16 20.6 25.2 16" opacity=".72" />
-        <path className="brand-mark-l2" d="M6.8 20.6 16 25.2 25.2 20.6" opacity=".42" />
+      <g className="brand-mark-ink brand-mark-plan" clipPath={`url(#${id})`}>
+        <rect x="20" y="16" width="8" height="96" fill="#F5F5F4" />
+        <rect x="32" y="16" width="4" height="96" fill="#F5F5F4" />
+        <rect x="40" y="16" width="10" height="96" fill="#F5F5F4" />
+        <rect x="54" y="16" width="6" height="96" fill="#F5F5F4" />
+        <rect x="64" y="16" width="11" height="96" fill="#F5F5F4" />
+        <rect x="79" y="16" width="4" height="96" fill="#F5F5F4" />
+        <rect x="87" y="16" width="9" height="96" fill="#F5F5F4" />
+        <rect x="100" y="16" width="6" height="96" fill="#F5F5F4" />
       </g>
+      <polygon className="brand-mark-l1" points="18,86 112,56 112,68 18,98" fill="#111CC4" />
+      <polygon className="brand-mark-l2" points="20,88 110,58 110,65 20,95" fill="#DBFE02" />
     </svg>
   );
 }
