@@ -48,7 +48,7 @@ export function AuthLayout({
         ) : (
           <div className="auth-panel-brand">
             <BrandLogo size={34} animation={busy ? "flow" : undefined} />
-            flowplan
+            <span className="aid-wordmark">AIDesk</span>
             {name && <span className="auth-panel-instance"> · {name}</span>}
           </div>
         )}

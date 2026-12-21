@@ -98,3 +98,16 @@ button.primary:focus-visible,
 .brand-mark-tile {
   fill: #1E1F21;
 }
+
+/* Approved lockup L1 (Clean Swiss): Onest Bold 700, tight tracking -0.035em */
+.aid-wordmark {
+  font-family: var(--aid-font-sans);
+  font-weight: 700;
+  letter-spacing: -0.035em;
+  line-height: 1;
+}
+
+.auth-panel-brand,
+.not-found-brand {
+  gap: 11px;
+}

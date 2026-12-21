@@ -6364,7 +6364,7 @@ export default function WorkspaceApp({
             ) : (
               <>
                 <BrandMark size={28} />
-                <span>flowplan</span>
+                <span className="aid-wordmark">AIDesk</span>
               </>
             )}
             {boot.instance?.name && (

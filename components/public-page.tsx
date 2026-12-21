@@ -917,7 +917,7 @@ async function publicStudySection({
 // The logo of a page before its content is known (a link's password or
 // end): the host's or the instance's own (#1127), else Flowplan's name.
 function PublicBrandLogo({ logo, alt }: { logo: string | null; alt: string }) {
-  if (!logo) return <>flowplan</>;
+  if (!logo) return <span className="aid-wordmark">AIDesk</span>;
   // eslint-disable-next-line @next/next/no-img-element
   return <img className="public-brand-logo" src={logo} alt={alt} />;
 }

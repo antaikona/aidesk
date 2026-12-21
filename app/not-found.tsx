@@ -29,7 +29,7 @@ export default async function NotFound() {
   return (
     <main className="not-found">
       <a className="not-found-brand" href="/">
-        <BrandMark size={22} /> flowplan
+        <BrandMark size={22} /> <span className="aid-wordmark">AIDesk</span>
       </a>
       <section className="not-found-body" aria-labelledby="not-found-title">
         <p className="not-found-code" aria-hidden="true">
