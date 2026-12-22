@@ -34,6 +34,8 @@
   --accent-strong: var(--aid-primary-hover);
   --on-accent: var(--aid-primary-ink);
   --primary-hover: var(--aid-primary-hover);
+  --signal: var(--aid-primary);
+  --auth-panel: linear-gradient(155deg, #0D169E 0%, #111CC4 65%, #1F2BD9 100%);
   --focus-border: #5E68F0;
   --focus-ring: rgba(17, 28, 196, 0.16);
   --cell-selection: rgba(17, 28, 196, 0.14);
@@ -72,6 +74,9 @@
   --accent-strong: var(--aid-primary-hover);
   --on-accent: var(--aid-primary-ink);
   --primary-hover: var(--aid-primary-hover);
+  --signal: var(--aid-volt);
+  --aid-link-dark: #94A0FF;
+  --auth-panel: linear-gradient(160deg, #0E0E10 0%, #141740 70%, #1D2568 100%);
   --focus-ring: rgba(46, 62, 240, 0.34);
   --cell-selection: rgba(46, 62, 240, 0.28);
   --cell-selection-strong: rgba(46, 62, 240, 0.42);
@@ -110,4 +115,44 @@ button.primary:focus-visible,
 .auth-panel-brand,
 .not-found-brand {
   gap: 11px;
+}
+
+/* K2 polish: crisp cobalt/graphite login panel with subtle Acid Volt seam */
+@media (min-width: 960px) {
+  .auth-panel {
+    border-right: 2px solid var(--aid-volt);
+  }
+}
+
+/* K2 polish: ensure WCAG AA >= 4.5:1 contrast for blue text/links/icons in dark theme */
+[data-theme="dark"] .login-more a,
+[data-theme="dark"] .login-more button,
+[data-theme="dark"] .text-button,
+[data-theme="dark"] .offline-offer-panel a,
+[data-theme="dark"] .offline-offer-head svg,
+[data-theme="dark"] .getting-started-all,
+[data-theme="dark"] .nav-item.active,
+[data-theme="dark"] .nav-item[aria-current="page"],
+[data-theme="dark"] .sidebar-tab.active,
+.dark .login-more a,
+.dark .login-more button,
+.dark .text-button,
+.dark .offline-offer-panel a,
+.dark .offline-offer-head svg,
+.dark .getting-started-all,
+.dark .nav-item.active,
+.dark .nav-item[aria-current="page"],
+.dark .sidebar-tab.active {
+  color: var(--aid-link-dark);
+}
+
+/* K2 polish: keep offline toast clear of mobile bottom tab bar */
+@media (max-width: 767px) {
+  .offline-offer {
+    right: 12px;
+    left: 12px;
+    bottom: calc(68px + var(--safe-bottom, 0px));
+    width: auto;
+    max-height: calc(100dvh - 116px);
+  }
 }
