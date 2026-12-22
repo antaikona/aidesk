@@ -127,17 +127,14 @@ button.primary:focus-visible,
   letter-spacing: -0.03em;
 }
 
-/* K2/K4 polish: Color4Bg AmbientLight WebGL panel with Acid Volt seam & CSS fallback */
+/* K2/K4 polish: Clean GPU-animated Mesh Ambient (zero muddy shader holes) */
 @media (min-width: 960px) {
   .auth-panel {
     position: relative;
     overflow: hidden;
     isolation: isolate;
     border-right: 1px solid rgba(17, 28, 196, 0.22);
-    background:
-      radial-gradient(65% 65% at 15% 15%, rgba(147, 197, 253, 0.55), transparent 70%),
-      radial-gradient(55% 55% at 88% 88%, #1E3A8A, transparent 72%),
-      linear-gradient(145deg, #2563EB 0%, #1D4ED8 48%, #1E3A8A 100%);
+    background: linear-gradient(145deg, #1E4FFF 0%, #2563EB 48%, #1D4ED8 100%);
   }
 
   .auth-ambient-bg {
@@ -145,21 +142,88 @@ button.primary:focus-visible,
     inset: 0;
     z-index: -2;
     pointer-events: none;
-    opacity: 0;
-    transition: opacity 480ms ease;
-  }
-
-  .auth-ambient-bg[data-ready="1"] {
+    overflow: hidden;
     opacity: 1;
   }
 
-  .auth-ambient-bg canvas {
-    display: block;
-    width: 100% !important;
-    height: 100% !important;
+  .aid-mesh-orb {
+    position: absolute;
+    border-radius: 9999px;
+    filter: blur(72px);
+    will-change: transform;
+    transform: translate3d(0, 0, 0);
   }
 
-  /* Soft scrim for contrast on white logo & tagline (stronger bottom gradient in light theme for WCAG) */
+  /* Light theme: pure daytime cobalt + glacier sky + periwinkle + soft indigo */
+  .aid-mesh-orb-1 {
+    width: 78%;
+    height: 62%;
+    left: -14%;
+    top: -12%;
+    background: radial-gradient(circle, #93C5FD 0%, #60A5FA 48%, transparent 74%);
+    animation: aid-orb-drift-a 16s ease-in-out infinite alternate;
+  }
+
+  .aid-mesh-orb-2 {
+    width: 76%;
+    height: 66%;
+    right: -18%;
+    top: -8%;
+    background: radial-gradient(circle, #3B82F6 0%, #1D4ED8 54%, transparent 76%);
+    animation: aid-orb-drift-b 19s ease-in-out infinite alternate;
+  }
+
+  .aid-mesh-orb-3 {
+    width: 82%;
+    height: 64%;
+    left: -10%;
+    bottom: -16%;
+    background: radial-gradient(circle, #4F46E5 0%, #111CC4 52%, transparent 76%);
+    animation: aid-orb-drift-c 21s ease-in-out infinite alternate;
+  }
+
+  .aid-mesh-orb-4 {
+    width: 68%;
+    height: 58%;
+    right: -12%;
+    bottom: -12%;
+    background: radial-gradient(circle, #38BDF8 0%, #2563EB 56%, transparent 76%);
+    opacity: 0.85;
+    animation: aid-orb-drift-a 18s ease-in-out infinite alternate-reverse;
+  }
+
+  /* Subtle tactile film grain without darkening */
+  .aid-mesh-grain {
+    position: absolute;
+    inset: 0;
+    opacity: 0.06;
+    mix-blend-mode: overlay;
+    background-image: radial-gradient(rgba(255, 255, 255, 0.7) 0.5px, transparent 0.5px);
+    background-size: 3px 3px;
+  }
+
+  @keyframes aid-orb-drift-a {
+    0% { transform: translate3d(0, 0, 0) scale(1); }
+    100% { transform: translate3d(10%, 8%, 0) scale(1.12); }
+  }
+
+  @keyframes aid-orb-drift-b {
+    0% { transform: translate3d(0, 0, 0) scale(1.06); }
+    100% { transform: translate3d(-12%, 10%, 0) scale(0.96); }
+  }
+
+  @keyframes aid-orb-drift-c {
+    0% { transform: translate3d(0, 0, 0) scale(1); }
+    100% { transform: translate3d(12%, -10%, 0) scale(1.1); }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .aid-mesh-orb {
+      animation: none;
+    }
+  }
+
+  /* Soft scrim for crisp white logo & tagline contrast */
   .auth-panel::after {
     content: "";
     position: absolute;
@@ -167,30 +231,51 @@ button.primary:focus-visible,
     z-index: -1;
     pointer-events: none;
     background:
-      linear-gradient(180deg, rgba(13, 22, 158, 0.16) 0%, rgba(13, 22, 158, 0.0) 42%, rgba(8, 16, 86, 0.56) 100%);
+      linear-gradient(180deg, rgba(13, 22, 158, 0.14) 0%, rgba(13, 22, 158, 0.0) 44%, rgba(13, 22, 158, 0.42) 100%);
   }
 
   [data-theme="dark"] .auth-panel::after,
   .dark .auth-panel::after {
     background:
-      linear-gradient(180deg, rgba(4, 6, 18, 0.28) 0%, rgba(4, 6, 18, 0.0) 48%, rgba(4, 6, 18, 0.42) 100%);
+      linear-gradient(180deg, rgba(4, 6, 18, 0.2) 0%, rgba(4, 6, 18, 0.0) 48%, rgba(4, 6, 18, 0.34) 100%);
   }
 
-  /* Dark theme keeps signature Acid Volt seam + deep obsidian fallback */
+  /* Dark theme: signature Acid Volt seam + deep midnight indigo + cyan + violet glow */
   [data-theme="dark"] .auth-panel,
   .dark .auth-panel {
     border-right: 2px solid var(--aid-volt);
-    background:
-      radial-gradient(60% 60% at 22% 20%, rgba(0, 184, 217, 0.28), transparent 70%),
-      radial-gradient(55% 55% at 85% 82%, rgba(59, 66, 246, 0.32), transparent 72%),
-      linear-gradient(155deg, #050716 0%, #0B1142 52%, #04050B 100%);
+    background: linear-gradient(155deg, #06091A 0%, #0B1142 52%, #050716 100%);
+  }
+
+  [data-theme="dark"] .aid-mesh-orb-1,
+  .dark .aid-mesh-orb-1 {
+    background: radial-gradient(circle, #1E1B4B 0%, #0F172A 54%, transparent 76%);
+    opacity: 0.9;
+  }
+
+  [data-theme="dark"] .aid-mesh-orb-2,
+  .dark .aid-mesh-orb-2 {
+    background: radial-gradient(circle, #00B8D9 0%, #0284C7 42%, transparent 72%);
+    opacity: 0.78;
+  }
+
+  [data-theme="dark"] .aid-mesh-orb-3,
+  .dark .aid-mesh-orb-3 {
+    background: radial-gradient(circle, #3B42F6 0%, #1D25A8 50%, transparent 74%);
+    opacity: 0.92;
+  }
+
+  [data-theme="dark"] .aid-mesh-orb-4,
+  .dark .aid-mesh-orb-4 {
+    background: radial-gradient(circle, #10B981 0%, #06B6D4 44%, transparent 74%);
+    opacity: 0.58;
   }
 
   /* Keep all Russian taglines comfortably within 2 lines on desktop */
   .auth-panel-line {
-    font-size: clamp(28px, 2.75vw, 40px);
+    font-size: clamp(26px, 2.4vw, 36px);
     line-height: 1.14;
-    max-width: 18ch;
+    max-width: 22ch;
   }
 }
 
