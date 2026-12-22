@@ -127,10 +127,193 @@ button.primary:focus-visible,
   letter-spacing: -0.03em;
 }
 
-/* K2 polish: crisp cobalt/graphite login panel with subtle Acid Volt seam */
+/* K2/K4 polish: Color4Bg AmbientLight WebGL panel with Acid Volt seam & CSS fallback */
 @media (min-width: 960px) {
   .auth-panel {
+    position: relative;
+    overflow: hidden;
+    isolation: isolate;
+    border-right: 1px solid rgba(17, 28, 196, 0.22);
+    background:
+      radial-gradient(65% 65% at 15% 15%, rgba(147, 197, 253, 0.55), transparent 70%),
+      radial-gradient(55% 55% at 88% 88%, #1E3A8A, transparent 72%),
+      linear-gradient(145deg, #2563EB 0%, #1D4ED8 48%, #1E3A8A 100%);
+  }
+
+  .auth-ambient-bg {
+    position: absolute;
+    inset: 0;
+    z-index: -2;
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 480ms ease;
+  }
+
+  .auth-ambient-bg[data-ready="1"] {
+    opacity: 1;
+  }
+
+  .auth-ambient-bg canvas {
+    display: block;
+    width: 100% !important;
+    height: 100% !important;
+  }
+
+  /* Soft scrim for contrast on white logo & tagline (lighter daytime, deeper night) */
+  .auth-panel::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    background:
+      linear-gradient(180deg, rgba(17, 28, 196, 0.14) 0%, rgba(17, 28, 196, 0.0) 45%, rgba(13, 22, 158, 0.28) 100%);
+  }
+
+  [data-theme="dark"] .auth-panel::after,
+  .dark .auth-panel::after {
+    background:
+      linear-gradient(180deg, rgba(4, 6, 18, 0.28) 0%, rgba(4, 6, 18, 0.0) 48%, rgba(4, 6, 18, 0.42) 100%);
+  }
+
+  /* Dark theme keeps signature Acid Volt seam + deep obsidian fallback */
+  [data-theme="dark"] .auth-panel,
+  .dark .auth-panel {
     border-right: 2px solid var(--aid-volt);
+    background:
+      radial-gradient(60% 60% at 22% 20%, rgba(0, 184, 217, 0.28), transparent 70%),
+      radial-gradient(55% 55% at 85% 82%, rgba(59, 66, 246, 0.32), transparent 72%),
+      linear-gradient(155deg, #050716 0%, #0B1142 52%, #04050B 100%);
+  }
+
+  /* Keep all Russian taglines comfortably within 2 lines on desktop */
+  .auth-panel-line {
+    font-size: clamp(28px, 2.75vw, 40px);
+    line-height: 1.14;
+    max-width: 18ch;
+  }
+}
+
+/* IBM Plex Mono cyberpunk accents on auth metadata, field labels & footer */
+.auth-panel-instance,
+.login-footer,
+.login-footer a,
+.login-body label,
+.login-hint {
+  font-family: var(--aid-font-mono);
+}
+
+.login-body label {
+  font-size: 11.5px;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+/* Glitch mono-font cycling per letter on "AIDesk." setup heading (fixed box = zero vertical shift) */
+.aid-glitch-mono {
+  position: relative;
+  display: inline-flex;
+  align-items: baseline;
+  height: 1.12em;
+  line-height: 1.12;
+  vertical-align: top;
+  overflow: visible;
+  white-space: nowrap;
+  font-family: var(--aid-font-mono);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+.aid-glitch-ch {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 1ch;
+  height: 1.12em;
+  line-height: 1;
+  animation: aid-mono-glitch 4.2s steps(1, end) infinite;
+}
+
+.aid-glitch-ch.is-dot {
+  width: 0.62ch;
+}
+
+.aid-glitch-mono:hover .aid-glitch-ch {
+  animation-duration: 1.3s !important;
+}
+
+.aid-glitch-ch:nth-child(2n) {
+  animation-direction: reverse;
+}
+
+@keyframes aid-mono-glitch {
+  0%, 62%, 90%, 100% {
+    font-family: var(--aid-font-mono);
+    font-weight: 700;
+    font-style: normal;
+    transform: none;
+    text-shadow: none;
+    color: inherit;
+    background: transparent;
+  }
+  64% {
+    font-family: "Courier New", Courier, monospace;
+    font-weight: 400;
+    font-style: italic;
+    transform: translate3d(-0.6px, -0.3px, 0) skewX(-3deg);
+    text-shadow: 1px 0 rgba(0, 229, 204, 0.65), -1px 0 rgba(17, 28, 196, 0.55);
+  }
+  68% {
+    font-family: "Menlo", "Monaco", monospace;
+    font-weight: 700;
+    font-style: normal;
+    transform: translate3d(0.6px, 0.3px, 0);
+    text-shadow: -1px 0 rgba(46, 62, 240, 0.7), 1px 0 rgba(0, 229, 204, 0.6);
+  }
+  72% {
+    font-family: ui-monospace, "SF Mono", "SFMono-Regular", monospace;
+    font-weight: 600;
+    font-style: normal;
+    transform: translate3d(-0.3px, 0, 0) skewX(2.5deg);
+    color: inherit;
+    background: transparent;
+    text-shadow: -1px 0 rgba(0, 229, 204, 0.7), 1px 0 rgba(46, 62, 240, 0.65);
+  }
+  76% {
+    font-family: "Consolas", "Liberation Mono", "Courier New", monospace;
+    font-weight: 700;
+    font-style: italic;
+    transform: translate3d(0.75px, -0.3px, 0);
+    color: inherit;
+    background: transparent;
+    text-shadow: -1px 0 rgba(0, 229, 204, 0.65), 1px 0 rgba(46, 62, 240, 0.55);
+  }
+  80% {
+    font-family: var(--aid-font-sans);
+    font-weight: 800;
+    font-style: normal;
+    transform: translate3d(-0.6px, 0.3px, 0);
+    text-shadow: 1px 0 rgba(17, 28, 196, 0.55), -1px 0 rgba(0, 229, 204, 0.55);
+  }
+  84% {
+    font-family: "Courier New", Courier, monospace;
+    font-weight: 700;
+    font-style: normal;
+    transform: translate3d(0.5px, 0, 0) skewX(-2.5deg);
+    text-shadow: -1px 0 rgba(46, 62, 240, 0.7), 1px 0 rgba(0, 229, 204, 0.5);
+  }
+  87% {
+    font-family: "Menlo", monospace;
+    font-weight: 400;
+    font-style: italic;
+    transform: translate3d(-0.5px, 0.5px, 0);
+    text-shadow: 1px 0 rgba(0, 229, 204, 0.7);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .aid-glitch-ch {
+    animation: none;
   }
 }
 

@@ -8,6 +8,7 @@ import type { ReactNode } from "react";
 import { BrandLogo, useBrand } from "./brand-logo";
 import { AuthLayout } from "./auth-layout";
 import { LanguageSwitch, useLocale, useT } from "./i18n";
+import { PublicThemeToggle } from "./public-theme-toggle";
 import { LegalFooter } from "./legal-footer";
 import type { LegalLinks } from "@/lib/legal-links";
 import { GITHUB_URL, LICENSE_URL } from "@/lib/about";
@@ -32,6 +33,7 @@ export function AuthFooter({ legal, sourceUrl = GITHUB_URL }: { legal?: LegalLin
           </a>
         </nav>
         <LanguageSwitch className="language-switch" />
+        <PublicThemeToggle />
       </div>
     </footer>
   );

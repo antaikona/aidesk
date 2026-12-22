@@ -420,7 +420,7 @@ export default function Login({
     ? [t("Aus einer Sicherung", "Restore from"), t("wiederherstellen.", "a backup.")]
     : mode === "register"
       ? firstAccount
-        ? [t("Willkommen bei", "Welcome to"), t("deinem Flowplan.", "your Flowplan.")]
+        ? [t("Willkommen bei", "Welcome to"), t("deinem AIDesk.", "AIDesk.")]
         : [t("Konto", "Create your"), t("erstellen.", "account.")]
       : mode === "confirm" || mode === "totp"
         ? [t("Fast", "Almost"), t("geschafft.", "there.")]
@@ -630,7 +630,25 @@ export default function Login({
             {title[1] && (
               <>
                 <br />
-                {title[1]}
+                {!restoring && mode === "register" && firstAccount ? (
+                  <span className="aid-glitch-mono" aria-label={title[1]}>
+                    {Array.from(title[1]).map((ch, idx) => (
+                      <span
+                        key={idx}
+                        aria-hidden="true"
+                        className={`aid-glitch-ch${ch === "." ? " is-dot" : ""}`}
+                        style={{
+                          animationDelay: `${-((idx * 0.73 + 0.25) % 4.2).toFixed(2)}s`,
+                          animationDuration: `${(3.6 + (idx % 4) * 0.55).toFixed(2)}s`,
+                        }}
+                      >
+                        {ch}
+                      </span>
+                    ))}
+                  </span>
+                ) : (
+                  title[1]
+                )}
               </>
             )}
           </h1>

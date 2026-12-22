@@ -19690,7 +19690,7 @@
   "Your Flowplan account was created": "Ваша учётная запись Flowplan создана",
   "Your Flowplan calendars in Apple Calendar – changes there land in Flowplan.": "Ваши календари Flowplan в Календаре Apple – изменения там попадают в Flowplan.",
   "Your Flowplan contacts in Apple Contacts (read-only).": "Ваши контакты Flowplan в Контактах Apple (только чтение).",
-  "your Flowplan.": "ваш Flowplan.",
+  "your Flowplan.": "ваш AIDesk.",
   "Your import limit: at most {0} MB per file.": "Твой лимит импорта: не более {0} МБ на файл.",
   "Your inactivity message changed": "Ваше сообщение при неактивности изменено",
   "Your inactivity message for “{0}” stays on and is sent on {1} at the earliest – only if you do not use Flowplan until then. Wasn't you? Check your devices and the inactivity message in Flowplan under Settings → Account & security.": "Ваше сообщение при неактивности для «{0}» остаётся включённым и будет отправлено не ранее {1} – только если вы до тех пор не будете пользоваться Flowplan. Это были не вы? Проверьте свои устройства и сообщение при неактивности в Flowplan в разделе «Настройки → Учётная запись и безопасность».",
@@ -19794,5 +19794,6 @@
   "Zoom in / out": "Увеличить / уменьшить",
   "Zoom level": "Уровень масштаба",
   "Zoom out": "Уменьшить",
-  "Zoom out (−)": "Уменьшить (−)"
+  "Zoom out (−)": "Уменьшить (−)",
+  "AIDesk.": "AIDesk."
 }
