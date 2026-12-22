@@ -41,6 +41,7 @@
   --cell-selection: rgba(17, 28, 196, 0.14);
   --cell-selection-strong: rgba(17, 28, 196, 0.24);
   --font-ui: var(--aid-font-sans);
+  --font-display: var(--aid-font-sans);
   --font-mono: var(--aid-font-mono);
 }
 
@@ -115,6 +116,15 @@ button.primary:focus-visible,
 .auth-panel-brand,
 .not-found-brand {
   gap: 11px;
+}
+
+/* K3 polish: crisp sans-serif display headings (Onest 700 instead of serif fallback) */
+.home-greeting h1,
+.auth-panel-line,
+.login h1,
+.login-column h1 {
+  font-weight: 700;
+  letter-spacing: -0.03em;
 }
 
 /* K2 polish: crisp cobalt/graphite login panel with subtle Acid Volt seam */
